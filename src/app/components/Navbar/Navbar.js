@@ -198,10 +198,10 @@ export default function Navbar() {
               <Image
                 src="/Fiberglass-logo.webp" // أو webp لو الملف عندك كده
                 alt={`${siteTitle.main} ${siteTitle.sub}`}
-                width={150} // عدلي المقاس حسب التصميم
-                height={50}
+                width={100} // عدلي المقاس حسب التصميم
+                height={200}
                 priority
-                className="h-auto w-auto"
+                className="w-24 h-24"
               />
             </Link>
           </motion.div>

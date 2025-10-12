@@ -213,7 +213,6 @@ export default async function RootLayout({ children }) {
             <Footer />
           </div>
         </NextIntlClientProvider>
-          n<SpeedInsights />
 
       </body>
     </html>
