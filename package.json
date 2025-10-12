@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
+    "build": "next build ",
     "start": "next start",
     "lint": "eslint"
   },
@@ -12,7 +12,7 @@
     "framer-motion": "^12.23.12",
     "hero-patterns": "^2.1.0",
     "intlayer": "^5.8.1",
-    "next": "15.5.2",
+    "next": "14.2.15",
     "next-intl": "^4.3.5",
     "next-intlayer": "^5.8.1",
     "postcss": "^8.5.6",
@@ -24,10 +24,10 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
-    "@netlify/plugin-nextjs": "^5.13.4",
+    "@netlify/plugin-nextjs": "^5.13.5",
     "@tailwindcss/postcss": "^4.1.12",
     "eslint": "^9",
-    "eslint-config-next": "15.5.2",
+    "eslint-config-next": "14.2.15",
     "tailwindcss": "^4.1.12"
   }
 }
