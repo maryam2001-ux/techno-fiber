@@ -44,7 +44,7 @@
           <a class="product-card" [routerLink]="['/products', categoryKey, item.slug]" appReveal [revealDelay]="(i % 3) * 90">
             <div class="card-photo">
               <img [src]="item.img[0]" alt="" loading="lazy" />
-              <span class="card-tag glass-night">{{ item.img.length }} {{ ui().photos }}</span>
+              <span class="card-tag">{{ item.img.length }} {{ ui().photos }}</span>
             </div>
             <div class="card-body">
               <h2>{{ item.title[lang] }}</h2>
@@ -59,7 +59,7 @@
           <a class="product-card" [routerLink]="['/products', entry[0]]" appReveal [revealDelay]="(i % 3) * 90">
             <div class="card-photo">
               <img [src]="entry[1][0].img[0]" alt="" loading="lazy" />
-              <span class="card-tag glass-night">{{ entry[1].length }} {{ ui().products }}</span>
+              <span class="card-tag">{{ entry[1].length }} {{ ui().products }}</span>
             </div>
             <div class="card-body">
               <h2>{{ label?.title ?? entry[0] }}</h2>
