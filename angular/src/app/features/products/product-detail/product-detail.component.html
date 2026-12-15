@@ -1,0 +1,47 @@
+@let language = locale.locale();
+@let copy = locale.copy();
+@if (item(); as product) {
+  <section class="container section">
+    <nav class="breadcrumbs" [attr.aria-label]="copy.Navbar.products">
+      <a routerLink="/products">{{ copy.Navbar.products }}</a><span>/</span>
+      <a [routerLink]="['/products', category()]">{{ category() }}</a>
+    </nav>
+    <div class="intro detail">
+      <div>
+        <img class="detail-photo" [src]="photo()" [alt]="product.title[language]" />
+        <div class="thumbnails">
+          @for (image of product.img; track image; let index = $index) {
+            <button type="button" [attr.aria-pressed]="photo() === image" [attr.aria-label]="product.title[language] + ' ' + (index + 1)" (click)="photo.set(image)">
+              <img [src]="image" alt="" />
+            </button>
+          }
+        </div>
+      </div>
+      <div>
+        <h1>{{ product.title[language] }}</h1>
+        <p>{{ product.description[language] }}</p>
+        <h2>{{ copy.ProductDetailPage.featuresTitle }}</h2>
+        <ul>
+          @for (feature of product.features[language]; track $index) { <li>{{ feature }}</li> }
+        </ul>
+      </div>
+    </div>
+    <h2>{{ copy.ProductDetailPage.technicalSpecifications }}</h2>
+    <dl class="specifications">
+      @for (spec of product.details | keyvalue: null; track spec.key) {
+        <dt>{{ specificationLabels[spec.key]?.[language] || spec.key }}</dt>
+        <dd>{{ spec.value[language] }}</dd>
+      }
+    </dl>
+    <div class="panel muted">
+      <h2>{{ copy.ProductDetailPage.contactPrompt }}</h2>
+      <div class="contact-links">
+        <a [href]="site.inquiries" dir="ltr">{{ copy.ProductDetailPage.contactPhoneLabel1 }}</a>
+        <a [href]="site.orders" dir="ltr">{{ copy.ProductDetailPage.contactPhoneLabel2 }}</a>
+        <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+      </div>
+    </div>
+  </section>
+} @else {
+  <app-not-found />
+}

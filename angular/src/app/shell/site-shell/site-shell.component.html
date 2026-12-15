@@ -1,0 +1,32 @@
+<div class="top">
+  <div class="container top-inner">
+    <a [href]="'tel:' + site.phone" dir="ltr">{{ site.phone }}</a>
+    <div class="languages">
+      <button type="button" lang="ar" [attr.aria-pressed]="locale.locale() === 'ar'" (click)="locale.set('ar')">العربية</button>
+      <button type="button" lang="en" [attr.aria-pressed]="locale.locale() === 'en'" (click)="locale.set('en')">EN</button>
+    </div>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a routerLink="/" class="brand" (click)="menuOpen.set(false)">
+      <img [src]="site.logo" width="48" height="48" alt="" />
+      <span>{{ locale.copy().Navbar.Site.title.main }}</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())">{{ locale.copy().Navbar.toggleMenu }}</button>
+    <nav id="site-navigation" [class.open]="menuOpen()">
+      <a routerLink="/" (click)="menuOpen.set(false)">{{ locale.copy().Navbar.home }}</a>
+      <a routerLink="/" fragment="about" (click)="menuOpen.set(false)">{{ locale.copy().Navbar.about }}</a>
+      <a routerLink="/products" (click)="menuOpen.set(false)">{{ locale.copy().Navbar.products }}</a>
+      <a routerLink="/" fragment="contact" (click)="menuOpen.set(false)">{{ locale.copy().Navbar.contact }}</a>
+    </nav>
+  </div>
+</header>
+<main><router-outlet /></main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <div><strong>{{ site.name }}</strong><p>{{ locale.copy().Footer.tagline }}</p></div>
+    <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+    <span>{{ locale.copy().Footer.copyright }} · {{ locale.copy().Footer.allRights }}</span>
+  </div>
+</footer>
