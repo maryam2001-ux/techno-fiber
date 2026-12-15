@@ -1,0 +1,77 @@
+@let lang = locale.locale();
+@let copy = locale.copy();
+<section class="hero on-night" [class.is-paused]="paused() || hovering()" [attr.aria-label]="copy.Hero.carouselLabel">
+  <div class="hero-media" aria-hidden="true">
+    @for (slide of slides; track slide.image; let i = $index) {
+      <img class="hero-photo" [class.is-active]="index() === i" [src]="slide.image" [style.object-position]="slide.focus" alt="" [attr.fetchpriority]="i === 0 ? 'high' : 'low'" [attr.loading]="i === 0 ? 'eager' : 'lazy'" />
+    }
+  </div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <!-- Fiber light strands -->
+  <svg class="hero-strands" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="strand" x1="0" x2="1">
+        <stop offset="0" stop-color="#a99bff" stop-opacity="0" />
+        <stop offset=".5" stop-color="#cbc2ff" stop-opacity=".9" />
+        <stop offset="1" stop-color="#533dcd" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <path d="M-40 720 C 380 540, 760 900, 1480 560" />
+    <path d="M-40 780 C 420 610, 820 960, 1480 640" />
+    <path d="M-40 840 C 460 700, 900 980, 1480 720" />
+  </svg>
+
+  <div class="hero-mark" aria-hidden="true">FIBERGLASS</div>
+
+  <ol class="hero-rail" aria-hidden="true">
+    @for (slide of slides; track slide.image; let i = $index) {
+      <li [class.is-active]="index() === i">{{ pad(i + 1) }}</li>
+    }
+  </ol>
+
+  <div class="hero-main">
+    <p class="hero-origin glass-night"><span class="pulse"></span>{{ ui().company }}</p>
+    <h1>{{ slides[0][lang].headline }} <em class="text-metal">{{ slides[0][lang].accent }}</em></h1>
+    <p class="hero-summary">{{ slides[0][lang].description }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" routerLink="/products">{{ ui().catalog }}<span class="btn-icon"><app-icon name="arrow-up-right" /></span></a>
+      <a class="btn btn-glass" routerLink="/" fragment="contact">{{ ui().quote }}</a>
+    </div>
+    <dl class="hero-trust">
+      <div><span class="chip-icon sm"><app-icon name="calendar" /></span><dt>{{ copy.offers.experienceLabel }}</dt><dd dir="ltr">{{ copy.offers.experienceValue }}</dd></div>
+      <div><span class="chip-icon sm"><app-icon name="award" /></span><dt>{{ copy.offers.projectsLabel }}</dt><dd dir="ltr">{{ copy.offers.projectsValue }}</dd></div>
+      <div><span class="chip-icon sm"><app-icon name="layers" /></span><dt>{{ copy.offers.productsLabel }}</dt><dd dir="ltr">{{ copy.offers.productsValue }}</dd></div>
+    </dl>
+  </div>
+
+  <div class="hero-foot" (mouseenter)="hovering.set(true)" (mouseleave)="hovering.set(false)">
+    <div class="hero-caption glass-night" aria-live="polite">
+      <span class="hero-count" dir="ltr"><strong>{{ pad(index() + 1) }}</strong> / {{ pad(slides.length) }}</span>
+      @for (slide of [active()]; track slide.image) {
+        <a [routerLink]="['/products', slide.category]" class="hero-caption-link">
+          <strong>{{ slide[lang].label }}</strong>
+          <span>{{ copy.ProductsPreview.viewProduct }} <app-icon name="arrow-up-right" /></span>
+        </a>
+      }
+      @if (autoplay()) {
+        <button type="button" class="icon-btn hero-play" [attr.aria-label]="paused() ? ui().playSlides : ui().pauseSlides" (click)="paused.set(!paused())">
+          <app-icon [name]="paused() ? 'play' : 'pause'" />
+        </button>
+      }
+    </div>
+    <div class="hero-thumbs" role="group" [attr.aria-label]="copy.ProductsPreview.title" (keydown)="handleThumbKey($event)">
+      @for (slide of slides; track slide.image; let i = $index) {
+        <button class="hero-thumb" type="button" [attr.aria-pressed]="index() === i" (click)="go(i)">
+          <img [src]="slide.image" alt="" width="148" height="83" loading="lazy" />
+          <span>{{ slide[lang].label }}</span>
+          @if (autoplay() && index() === i) {
+            <i class="hero-progress" (animationend)="next()"></i>
+          }
+        </button>
+      }
+    </div>
+  </div>
+
+  <a class="hero-scroll" href="#services" [attr.aria-label]="ui().scroll"><app-icon name="mouse" /><span>{{ ui().scroll }}</span></a>
+</section>

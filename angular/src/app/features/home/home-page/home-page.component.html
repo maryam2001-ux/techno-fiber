@@ -1,92 +1,55 @@
 @let copy = locale.copy();
-<section class="hero" [attr.aria-label]="copy.Hero.carouselLabel">
-  <img class="hero-image" [src]="slide().img" [alt]="slide().imgAlt" fetchpriority="high" />
-  <div class="container hero-content">
-    <h1>{{ slide().title }}</h1>
-    <p>{{ slide().description }}</p>
-    <a class="button" routerLink="/products">{{ copy.Navbar.products }}</a>
-    <div class="hero-controls">
-      <button type="button" [attr.aria-label]="copy.ProductsPreview.prev" (click)="moveSlide(-1)">‹</button>
-      @for (photo of copy.Hero.slides; track photo.img; let index = $index) {
-        <button class="dot" type="button" [attr.aria-label]="copy.ProductsPreview.goToSlide + ' ' + (index + 1)" [attr.aria-pressed]="slideIndex() === index" (click)="slideIndex.set(index)"></button>
-      }
-      <button type="button" [attr.aria-label]="copy.ProductsPreview.next" (click)="moveSlide(1)">›</button>
+
+<app-home-hero />
+
+<section id="services" class="services-panel night section" aria-labelledby="services-title">
+  <div class="container services-layout">
+    <div class="services-intro" appReveal>
+      <span class="eyebrow">{{ ui().stepsTitle }}</span>
+      <h2 id="services-title">{{ copy.features.sectionTitle }}</h2>
+      <p class="lead">{{ copy.features.sectionDesc }}</p>
+      <a class="btn btn-glass" routerLink="/" fragment="contact">{{ ui().quote }}<span class="btn-icon"><app-icon name="arrow-up-right" /></span></a>
     </div>
+    <ol class="service-steps">
+      <li class="glass-night lift" appReveal [revealDelay]="0">
+        <span class="chip-icon lg"><app-icon name="factory" /></span>
+        <div><span class="step-no" dir="ltr">01</span><h3>{{ copy.features.manufacturingTitle }}</h3><p>{{ copy.features.manufacturingText }}</p></div>
+      </li>
+      <li class="glass-night lift" appReveal [revealDelay]="120">
+        <span class="chip-icon lg"><app-icon name="wrench" /></span>
+        <div><span class="step-no" dir="ltr">02</span><h3>{{ copy.features.installationTitle }}</h3><p>{{ copy.features.installationText }}</p></div>
+      </li>
+      <li class="glass-night lift" appReveal [revealDelay]="240">
+        <span class="chip-icon lg"><app-icon name="truck" /></span>
+        <div><span class="step-no" dir="ltr">03</span><h3>{{ copy.features.supplyTitle }}</h3><p>{{ copy.features.supplyText }}</p></div>
+      </li>
+    </ol>
   </div>
 </section>
 
-<section id="about" class="container section intro">
-  <div>
-    <h2>{{ copy.about.title }}</h2>
-    <p>{{ copy.about.intro }}</p>
-    <h3>{{ copy.about.pultrusionTitle }}</h3><p>{{ copy.about.pultrusionText }}</p>
-    <h3>{{ copy.about.gratingTitle }}</h3><p>{{ copy.about.gratingText }}</p>
-    <h3>{{ copy.about.bmcTitle }}</h3><p>{{ copy.about.bmcText }}</p>
-  </div>
-  <img src="/about/technofiber-fiberglass.webp" alt="" loading="lazy" />
-</section>
+<app-partners-strip />
+<app-product-showcase />
 
-<section class="section muted">
-  <div class="container">
-    <h2>{{ copy.features.sectionTitle }}</h2>
-    <p>{{ copy.features.sectionDesc }}</p>
-    <div class="grid">
-      <article class="panel"><h3>{{ copy.features.manufacturingTitle }}</h3><p>{{ copy.features.manufacturingText }}</p></article>
-      <article class="panel"><h3>{{ copy.features.installationTitle }}</h3><p>{{ copy.features.installationText }}</p></article>
-      <article class="panel"><h3>{{ copy.features.supplyTitle }}</h3><p>{{ copy.features.supplyText }}</p></article>
-    </div>
-  </div>
-</section>
-
-<section id="clients" class="container section">
-  <h2>{{ copy.clients.title }}</h2><p>{{ copy.clients.description }}</p>
-  <ul class="partners">
-    @for (client of copy.clients.list; track client.logo) {
-      <li><img [src]="client.logo" [alt]="client.name" width="96" height="64" loading="lazy" /></li>
-    }
-  </ul>
-</section>
-
-<section class="section muted">
-  <div class="container">
-    <h2>{{ copy.ProductsPreview.title }}</h2>
-    <p>{{ copy.ProductsPreview.subtitle }}</p>
-    <div class="grid">
-      @for (product of featured; track product.category) {
-        <a class="product-card" [routerLink]="['/products', product.category, product.item.slug]">
-          <img [src]="product.item.img[0]" alt="" loading="lazy" />
-          <div class="panel"><h3>{{ product.item.title[locale.locale()] }}</h3><span>{{ copy.ProductsPreview.viewProduct }} →</span></div>
-        </a>
-      }
-    </div>
-    <a class="button section-action" routerLink="/products">{{ copy.Navbar.products }}</a>
+<section id="about" class="container section home-about" aria-labelledby="home-about-title">
+  <figure class="about-collage" appReveal>
+    <img class="collage-main" src="/about/technofiber-fiberglass.webp" alt="" loading="lazy" width="853" height="1280" />
+    <img class="collage-detail" src="/about/Fiberglass-about.webp" alt="" width="996" height="1280" loading="lazy" />
+    <figcaption class="collage-badge glass">
+      <span class="chip-icon"><app-icon name="award" /></span>
+      <span><strong dir="ltr">{{ copy.offers.experienceValue }}</strong><small>{{ copy.offers.experienceLabel }}</small></span>
+    </figcaption>
+  </figure>
+  <div class="about-copy" appReveal [revealDelay]="120">
+    <span class="eyebrow">{{ copy.Navbar.about }}</span>
+    <h2 id="home-about-title">{{ copy.about.whyChooseTitle }}</h2>
+    <p class="lead">{{ copy.about.intro }}</p>
+    <ul class="about-points">
+      <li class="lift"><span class="chip-icon sm"><app-icon name="beam" /></span><div><strong>{{ copy.about.pultrusionTitle }}</strong><p>{{ copy.about.pultrusionText }}</p></div></li>
+      <li class="lift"><span class="chip-icon sm"><app-icon name="grid" /></span><div><strong>{{ copy.about.gratingTitle }}</strong><p>{{ copy.about.gratingText }}</p></div></li>
+      <li class="lift"><span class="chip-icon sm"><app-icon name="box" /></span><div><strong>{{ copy.about.bmcTitle }}</strong><p>{{ copy.about.bmcText }}</p></div></li>
+    </ul>
+    <a class="btn btn-outline" routerLink="/about">{{ copy.Navbar.about }}<span class="btn-icon"><app-icon name="arrow-up-right" /></span></a>
   </div>
 </section>
 
-<section class="container section">
-  <h2>{{ copy.offers.sectionTitle }}</h2><p>{{ copy.offers.sectionDesc }}</p>
-  <div class="grid">
-    <article class="panel"><strong class="stat">{{ copy.offers.experienceValue }}</strong><h3>{{ copy.offers.experienceLabel }}</h3><p>{{ copy.offers.experienceDesc }}</p></article>
-    <article class="panel"><strong class="stat">{{ copy.offers.projectsValue }}</strong><h3>{{ copy.offers.projectsLabel }}</h3><p>{{ copy.offers.projectsDesc }}</p></article>
-    <article class="panel"><strong class="stat">{{ copy.offers.productsValue }}</strong><h3>{{ copy.offers.productsLabel }}</h3><p>{{ copy.offers.productsDesc }}</p></article>
-  </div>
-</section>
-
-<section id="contact" class="section muted">
-  <div class="container">
-    <h2>{{ copy.Contact.title }}</h2><p>{{ copy.Contact.subtitle }}</p>
-    <div class="intro">
-      <div>
-        <h3>{{ copy.Contact.headOffice.title }}</h3><p>{{ copy.Contact.headOffice.address }}</p>
-        <a href="tel:+20242159444">{{ copy.Contact.headOffice.phone }}</a>
-        <h3>{{ copy.Contact.octoberBranch.title }}</h3><p>{{ copy.Contact.octoberBranch.address }}</p>
-        <p class="contact-links">
-          <a [href]="'mailto:' + site.email">{{ site.email }}</a>
-          <a [href]="site.inquiries">{{ copy.Contact.generalContact.whatsappInquiries }}</a>
-          <a [href]="site.orders">{{ copy.Contact.generalContact.whatsappOrders }}</a>
-        </p>
-      </div>
-      <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3449.079648776186!2d31.21388717540733!3d30.17771867485671!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14586bfc2775ff2b%3A0xa30d1055360a455a!2z2KrZg9mG2YjZgdmK2KjYsSDZhNmE2YHZitio2LEg2KzZhNin2LM!5e0!3m2!1sen!2seg!4v1757524691824!5m2!1sen!2seg" [title]="copy.Contact.map.title" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
-  </div>
-</section>
+<app-contact-section />

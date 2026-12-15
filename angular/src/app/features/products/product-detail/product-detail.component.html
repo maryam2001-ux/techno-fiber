@@ -1,47 +1,96 @@
 @let language = locale.locale();
 @let copy = locale.copy();
 @if (item(); as product) {
-  <section class="container section">
-    <nav class="breadcrumbs" [attr.aria-label]="copy.Navbar.products">
-      <a routerLink="/products">{{ copy.Navbar.products }}</a><span>/</span>
-      <a [routerLink]="['/products', category()]">{{ category() }}</a>
+  <article class="container detail-page">
+    <nav class="crumbs" [attr.aria-label]="copy.Navbar.products">
+      <a routerLink="/">{{ ui().home }}</a>
+      <app-icon name="chevron" />
+      <a routerLink="/products">{{ copy.Navbar.products }}</a>
+      <app-icon name="chevron" />
+      <a [routerLink]="['/products', category()]" aria-current="page">{{ categoryCopy()[category()]?.title ?? category() }}</a>
     </nav>
-    <div class="intro detail">
-      <div>
-        <img class="detail-photo" [src]="photo()" [alt]="product.title[language]" />
+
+    <div class="detail-layout">
+      <div class="detail-gallery">
+        <div class="detail-image-frame">
+          @for (image of [photo()]; track image) { <img class="detail-photo" [src]="image" [alt]="product.title[language]" /> }
+          <span class="photo-count glass" dir="ltr">{{ photoIndex() }} / {{ product.img.length }}</span>
+        </div>
         <div class="thumbnails">
           @for (image of product.img; track image; let index = $index) {
             <button type="button" [attr.aria-pressed]="photo() === image" [attr.aria-label]="product.title[language] + ' ' + (index + 1)" (click)="photo.set(image)">
-              <img [src]="image" alt="" />
+              <img [src]="image" alt="" width="92" height="70" loading="lazy" />
             </button>
           }
         </div>
       </div>
-      <div>
+
+      <div class="detail-copy">
+        <span class="eyebrow">{{ categoryCopy()[category()]?.title ?? category() }}</span>
         <h1>{{ product.title[language] }}</h1>
-        <p>{{ product.description[language] }}</p>
+        <p class="lead">{{ product.description[language] }}</p>
         <h2>{{ copy.ProductDetailPage.featuresTitle }}</h2>
-        <ul>
-          @for (feature of product.features[language]; track $index) { <li>{{ feature }}</li> }
+        <ul class="feature-list">
+          @for (feature of product.features[language]; track $index) {
+            <li><span class="check"><app-icon name="check" /></span><span>{{ feature }}</span></li>
+          }
         </ul>
+        <div class="detail-actions">
+          <a class="btn btn-primary" [href]="site.inquiries" target="_blank" rel="noopener">{{ ui().quote }}<span class="btn-icon"><app-icon name="arrow-up-right" /></span></a>
+          <a class="btn btn-outline" [href]="site.orders" target="_blank" rel="noopener"><app-icon name="whatsapp" />{{ ui().orders }}</a>
+        </div>
       </div>
     </div>
-    <h2>{{ copy.ProductDetailPage.technicalSpecifications }}</h2>
-    <dl class="specifications">
-      @for (spec of product.details | keyvalue: null; track spec.key) {
-        <dt>{{ specificationLabels[spec.key]?.[language] || spec.key }}</dt>
-        <dd>{{ spec.value[language] }}</dd>
-      }
-    </dl>
-    <div class="panel muted">
-      <h2>{{ copy.ProductDetailPage.contactPrompt }}</h2>
-      <div class="contact-links">
-        <a [href]="site.inquiries" dir="ltr">{{ copy.ProductDetailPage.contactPhoneLabel1 }}</a>
-        <a [href]="site.orders" dir="ltr">{{ copy.ProductDetailPage.contactPhoneLabel2 }}</a>
-        <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+
+    <section class="spec-section" aria-labelledby="spec-title">
+      <div class="section-head" appReveal>
+        <span class="eyebrow">{{ copy.ProductDetailPage.technicalSpecifications }}</span>
+        <h2 id="spec-title">{{ copy.ProductDetailPage.technicalSpecifications }}</h2>
       </div>
-    </div>
-  </section>
+      <dl class="spec-grid">
+        @for (spec of product.details | keyvalue: null; track spec.key; let i = $index) {
+          <div class="lift" appReveal [revealDelay]="(i % 3) * 80">
+            <span class="chip-icon"><app-icon [name]="specificationIcons[spec.key] ?? 'sparkle'" /></span>
+            <dt>{{ specificationLabels[spec.key]?.[language] || spec.key }}</dt>
+            <dd>{{ spec.value[language] }}</dd>
+          </div>
+        }
+      </dl>
+    </section>
+
+    @if (related().length) {
+      <section class="spec-section" aria-labelledby="related-title">
+        <div class="section-head split" appReveal>
+          <h2 id="related-title">{{ categoryCopy()[category()]?.title ?? category() }}</h2>
+          <a class="btn btn-outline btn-sm" [routerLink]="['/products', category()]">{{ ui().allProducts }}<span class="btn-icon"><app-icon name="arrow-up-right" /></span></a>
+        </div>
+        <div class="catalog-grid">
+          @for (other of related(); track other.slug; let i = $index) {
+            <a class="product-card" [routerLink]="['/products', category(), other.slug]" appReveal [revealDelay]="i * 90">
+              <div class="card-photo"><img [src]="other.img[0]" alt="" loading="lazy" /></div>
+              <div class="card-body">
+                <h3>{{ other.title[language] }}</h3>
+                <p>{{ other.description[language] }}</p>
+                <div class="card-foot"><span>{{ ui().viewDetails }}</span><span class="card-arrow"><app-icon name="arrow-up-right" /></span></div>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+    }
+
+    <section class="cta-band night" appReveal>
+      <div>
+        <h2>{{ copy.ProductDetailPage.contactPrompt }}</h2>
+        <p>{{ copy.Contact.subtitle }}</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" [href]="site.inquiries" target="_blank" rel="noopener"><app-icon name="whatsapp" />{{ ui().inquiries }}</a>
+        <a class="btn btn-glass" [href]="site.orders" target="_blank" rel="noopener"><app-icon name="whatsapp" />{{ ui().orders }}</a>
+        <a class="btn btn-glass" [href]="'mailto:' + site.email"><app-icon name="mail" />{{ ui().email }}</a>
+      </div>
+    </section>
+  </article>
 } @else {
   <app-not-found />
 }

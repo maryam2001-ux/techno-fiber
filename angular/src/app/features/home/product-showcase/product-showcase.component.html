@@ -1,0 +1,44 @@
+@let copy = locale.copy();
+@let lang = locale.locale();
+<section class="showcase section" aria-labelledby="catalog-title">
+  <div class="container">
+    <div class="section-head center" appReveal>
+      <span class="eyebrow">{{ copy.ProductsPreview.featuredProducts }}</span>
+      <h2 id="catalog-title">{{ copy.ProductsPreview.title }}</h2>
+      <p class="lead">{{ copy.ProductsPreview.subtitle }}</p>
+      <a class="btn btn-outline head-action" routerLink="/products">{{ ui().catalog }}<span class="btn-icon"><app-icon name="arrow-up-right" /></span></a>
+    </div>
+
+    <div class="category-tiles" role="tablist" [attr.aria-label]="copy.ProductsPreview.title" appReveal [revealDelay]="80">
+      @for (entry of featured; track entry.category; let i = $index) {
+        <button type="button" role="tab" class="category-tile lift" [class.is-active]="featuredIndex() === i" [attr.aria-selected]="featuredIndex() === i" (click)="featuredIndex.set(i)">
+          <span class="chip-icon"><app-icon [name]="entry.icon" /></span>
+          <span>{{ categoryCopy()[entry.category]?.title ?? entry.category }}</span>
+        </button>
+      }
+    </div>
+
+    @let slide = selected();
+    <div class="showcase-stage" appReveal [revealDelay]="140">
+      @for (s of [slide]; track s.category) {
+        <div class="showcase-photo">
+          <img [src]="s.item.img[0]" alt="" loading="lazy" />
+        </div>
+        <div class="showcase-card glass" aria-live="polite">
+          <span class="showcase-count" dir="ltr"><strong>{{ pad(featuredIndex() + 1) }}</strong> / {{ pad(featured.length) }}</span>
+          <span class="eyebrow">{{ categoryCopy()[s.category]?.title }}</span>
+          <h3>{{ s.item.title[lang] }}</h3>
+          <p>{{ s.item.description[lang] }}</p>
+          <div class="showcase-actions">
+            <a class="btn btn-primary" [routerLink]="['/products', s.category, s.item.slug]">{{ copy.ProductsPreview.viewProduct }}<span class="btn-icon"><app-icon name="arrow-up-right" /></span></a>
+            <a class="btn btn-outline" [routerLink]="['/products', s.category]">{{ s.count }} {{ ui().products }}</a>
+          </div>
+          <div class="showcase-controls">
+            <button class="icon-btn" type="button" [attr.aria-label]="copy.ProductsPreview.prev" (click)="moveFeatured(-1)"><app-icon name="arrow-left" /></button>
+            <button class="icon-btn" type="button" [attr.aria-label]="copy.ProductsPreview.next" (click)="moveFeatured(1)"><app-icon name="arrow-right" /></button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

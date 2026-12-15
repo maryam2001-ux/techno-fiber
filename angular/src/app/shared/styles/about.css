@@ -1,0 +1,71 @@
+/* ==========================================================================
+   About page
+   ========================================================================== */
+.about-intro { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(1.75rem, 5vw, 4.5rem); align-items: center; }
+.about-intro h1 { max-inline-size: 15ch; }
+.about-hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block-start: 1.6rem; }
+.about-hero-photo { position: relative; margin: 0; }
+.about-hero-photo img {
+  inline-size: 100%; block-size: auto; aspect-ratio: 1.15; object-fit: cover; object-position: center 35%;
+  border-radius: var(--r-lg); box-shadow: 0 30px 60px -25px rgb(0 0 0 / .7);
+  border: 1px solid var(--night-glass-border);
+}
+.about-hero-photo figcaption {
+  position: absolute; inset-block-end: 1rem; inset-inline-start: 1rem;
+  display: inline-flex; align-items: center; gap: .55rem;
+  padding: .4rem .85rem; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 650;
+}
+
+.overview { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.75rem, 5vw, 4.5rem); align-items: center; }
+.overview h2 { max-inline-size: 16ch; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 0; }
+.metrics > div {
+  display: grid; justify-items: center; gap: .45rem; text-align: center;
+  padding: 1.35rem .75rem; border-radius: var(--r-lg);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-3) var(--ease-out), box-shadow var(--dur-3);
+}
+.metrics > div:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.metrics dd { margin: .25rem 0 0; font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.5rem); line-height: 1; font-weight: 800; letter-spacing: -.04em; }
+.metrics dt { font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.4; }
+
+.production { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(1.75rem, 5vw, 4.5rem); align-items: center; padding-block-start: 0; }
+.production-photo { position: relative; }
+.production-photo::before {
+  content: ''; position: absolute; inset: 1.25rem -1.25rem -1.25rem 1.25rem; z-index: -1;
+  border-radius: var(--r-xl); background: var(--grating), var(--accent-soft);
+}
+[dir="rtl"] .production-photo::before { inset: 1.25rem 1.25rem -1.25rem -1.25rem; }
+.production-photo img { inline-size: 100%; block-size: clamp(18rem, 34vw, 30rem); object-fit: cover; object-position: 50% 42%; border-radius: var(--r-xl); box-shadow: var(--shadow-lg); }
+.production-list { display: grid; gap: .7rem; margin: 1.25rem 0 0; }
+.production-list > div {
+  display: grid; grid-template-columns: auto 1fr; gap: .15rem 1rem; align-items: start;
+  padding: 1rem; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+  transition: transform var(--dur-3) var(--ease-out), box-shadow var(--dur-3);
+}
+.production-list > div:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.production-list .chip-icon { grid-row: span 2; }
+.production-list dt { font-weight: 750; }
+.production-list dd { margin: 0; color: var(--ink-3); font-size: var(--fs-sm); line-height: 1.6; }
+
+.service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.service-grid article {
+  display: grid; gap: .5rem; align-content: start; padding: 1.5rem; border-radius: var(--r-lg);
+  transition: transform var(--dur-3) var(--ease-out), border-color var(--dur-3), background-color var(--dur-3);
+}
+.service-grid article:hover { transform: translateY(-5px); border-color: rgb(169 155 255 / .4); background: rgb(255 255 255 / .12); }
+.service-grid .chip-icon { margin-block-end: .5rem; }
+.service-grid h3 { margin: 0; }
+.service-grid p { color: var(--on-night-muted); font-size: var(--fs-sm); margin: 0; }
+
+@media (max-width: 52rem) {
+  .about-intro, .overview, .production, .service-grid { grid-template-columns: 1fr; }
+  .production-photo { order: 2; }
+}
+@media (max-width: 30rem) {
+  .metrics { grid-template-columns: 1fr; }
+  .metrics > div { grid-template-columns: auto 1fr; justify-items: start; text-align: start; align-items: center; }
+  .metrics .chip-icon { grid-row: span 2; }
+  .metrics dd { margin: 0; }
+}
+.about-hero .deco-mark { display: none; }

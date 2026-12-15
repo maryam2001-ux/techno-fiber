@@ -1,13 +1,25 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="utf-8">
   <title>Techno Fiber</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0d0b22">
   <meta property="og:site_name" content="Techno Fiber">
-  <link rel="icon" href="/Fiberglass-logo.webp" type="image/webp">
+  <link rel="icon" href="/brand/tf-mark.png" type="image/png">
   <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem('tf-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
 </head>
 <body><app-root></app-root></body>
 </html>

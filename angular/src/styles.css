@@ -1,1 +1,6 @@
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/noto-sans-arabic';
+@import './app/shared/styles/tokens.css';
 @import './app/shared/styles/site.css';
+@import './app/shared/styles/home.css';
+@import './app/shared/styles/about.css';

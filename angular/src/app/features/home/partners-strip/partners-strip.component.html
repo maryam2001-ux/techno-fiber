@@ -1,0 +1,37 @@
+@let copy = locale.copy();
+<section id="clients" class="section partners" aria-labelledby="clients-title">
+  <div class="container section-head center" appReveal>
+    <span class="eyebrow">{{ ui().partners }}</span>
+    <h2 id="clients-title">{{ copy.clients.title }}</h2>
+    <p class="lead">{{ copy.clients.description }}</p>
+  </div>
+
+  <div class="orbit-stage" appReveal [revealDelay]="120">
+    <div class="orbit" [class.is-paused]="partnersPaused()">
+      <span class="orbit-glow" aria-hidden="true"></span>
+
+      @for (ring of rings(); track ring.name) {
+        <ul class="orbit-ring" [class]="'orbit-ring ring-' + ring.name" [style.--n]="ring.items.length">
+          @for (client of ring.items; track client.logo; let i = $index) {
+            <li class="orbit-item" [style.--i]="i">
+              <span class="orbit-logo" tabindex="0">
+                <img [src]="client.logo" [alt]="client.name" width="124" height="68" loading="lazy" />
+                <span class="orbit-name">{{ client.name }}</span>
+              </span>
+            </li>
+          }
+        </ul>
+      }
+
+      <div class="orbit-core">
+        <img src="/brand/tf-mark.png" alt="" width="64" height="64" />
+        <strong dir="ltr">{{ partners().length }}+</strong>
+        <span>{{ ui().partners }}</span>
+      </div>
+    </div>
+
+    <button class="icon-btn orbit-toggle" type="button" [attr.aria-label]="partnersPaused() ? ui().playPartners : ui().pausePartners" (click)="partnersPaused.set(!partnersPaused())">
+      <app-icon [name]="partnersPaused() ? 'play' : 'pause'" />
+    </button>
+  </div>
+</section>

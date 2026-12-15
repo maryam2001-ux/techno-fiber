@@ -1,0 +1,37 @@
+@let copy = locale.copy();
+<section id="contact" class="container section contact" aria-labelledby="contact-title">
+  <div class="section-head center" appReveal>
+    <span class="eyebrow">{{ copy.Contact.title }}</span>
+    <h2 id="contact-title">{{ ui().project }}</h2>
+    <p class="lead">{{ copy.Contact.subtitle }}</p>
+  </div>
+  <div class="contact-frame night" appReveal [revealDelay]="100">
+    <div class="contact-panel">
+      <h3>{{ copy.Contact.generalContact.title }}</h3>
+      <div class="channels">
+        <a class="channel glass-night lift" [href]="site.inquiries" target="_blank" rel="noopener">
+          <span class="chip-icon tile tile-whatsapp"><app-icon name="whatsapp" /></span>
+          <span class="channel-text"><strong>{{ ui().inquiries }}</strong><bdi dir="ltr">+20 106 703 2423</bdi></span>
+          <app-icon class="channel-arrow" name="arrow-up-right" />
+        </a>
+        <a class="channel glass-night lift" href="tel:+201016997477">
+          <span class="chip-icon tile tile-phone"><app-icon name="phone-solid" /></span>
+          <span class="channel-text"><strong>{{ ui().callOrders }}</strong><bdi dir="ltr">+20 101 699 7477</bdi></span>
+          <app-icon class="channel-arrow" name="arrow-up-right" />
+        </a>
+        <a class="channel glass-night lift" [href]="'mailto:' + site.email">
+          <span class="chip-icon tile tile-mail"><app-icon name="mail-solid" /></span>
+          <span class="channel-text"><strong>{{ ui().email }}</strong><bdi>{{ site.email }}</bdi></span>
+          <app-icon class="channel-arrow" name="arrow-up-right" />
+        </a>
+      </div>
+      <div class="contact-addresses">
+        <div class="lift"><span class="chip-icon sm tile tile-map"><app-icon name="pin-solid" /></span><div><h4>{{ copy.Contact.headOffice.title }}</h4><p>{{ copy.Contact.headOffice.address }}</p><a href="tel:+20242159444">{{ copy.Contact.headOffice.phone }}</a></div></div>
+        <div class="lift"><span class="chip-icon sm tile tile-map"><app-icon name="pin-solid" /></span><div><h4>{{ copy.Contact.octoberBranch.title }}</h4><p>{{ copy.Contact.octoberBranch.address }}</p></div></div>
+      </div>
+    </div>
+    <div class="map-frame">
+      <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3449.079648776186!2d31.21388717540733!3d30.17771867485671!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14586bfc2775ff2b%3A0xa30d1055360a455a!2z2KrZg9mG2YjZgdmK2KjYsSDZhNmE2YHZitio2LEg2KzZhNin2LM!5e0!3m2!1sen!2seg!4v1757524691824!5m2!1sen!2seg" [title]="copy.Contact.map.title" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>

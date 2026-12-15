@@ -15,6 +15,10 @@ export const routes: Routes = [
         loadChildren: () => import('./features/products/products.routes').then(m => m.PRODUCTS_ROUTES),
       },
       {
+        path: 'about',
+        loadComponent: () => import('./features/about/about-page/about-page.component').then(m => m.AboutPageComponent),
+      },
+      {
         path: '404',
         loadComponent: () => import('./shared/error-pages/not-found.component').then(m => m.NotFoundComponent),
       },

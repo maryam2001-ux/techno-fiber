@@ -1,0 +1,78 @@
+@let copy = locale.copy();
+<section class="page-hero night about-hero">
+    <app-hero-deco />
+  <div class="container about-intro">
+    <div>
+      <nav class="crumbs" [attr.aria-label]="copy.Navbar.about">
+        <a routerLink="/">{{ ui().home }}</a><app-icon name="chevron" /><span aria-current="page">{{ copy.Navbar.about }}</span>
+      </nav>
+      <h1>{{ labels().history }}</h1>
+      <p class="lead">{{ copy.about.intro }}</p>
+      <div class="about-hero-actions">
+        <a class="btn btn-primary" routerLink="/products">{{ ui().catalog }}<span class="btn-icon"><app-icon name="arrow-up-right" /></span></a>
+        <a class="btn btn-glass" routerLink="/" fragment="contact">{{ ui().quote }}</a>
+      </div>
+    </div>
+    <figure class="about-hero-photo">
+      <img src="/about/technofiber-fiberglass.webp" alt="" width="853" height="1280" fetchpriority="high" />
+      <figcaption class="glass-night"><span class="pulse"></span>{{ ui().company }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="container section overview" aria-labelledby="overview-title">
+  <div appReveal>
+    <span class="eyebrow">Techno Fiber</span>
+    <h2 id="overview-title">{{ copy.about.whyChooseTitle }}</h2>
+    <p class="lead">{{ labels().historyText }}</p>
+  </div>
+  <dl class="metrics">
+    <div class="lift" appReveal [revealDelay]="0"><span class="chip-icon"><app-icon name="calendar" /></span><dd dir="ltr" class="text-brand">{{ copy.offers.experienceValue }}</dd><dt>{{ copy.offers.experienceLabel }}</dt></div>
+    <div class="lift" appReveal [revealDelay]="100"><span class="chip-icon"><app-icon name="award" /></span><dd dir="ltr" class="text-brand">{{ copy.offers.projectsValue }}</dd><dt>{{ copy.offers.projectsLabel }}</dt></div>
+    <div class="lift" appReveal [revealDelay]="200"><span class="chip-icon"><app-icon name="layers" /></span><dd dir="ltr" class="text-brand">{{ copy.offers.productsValue }}</dd><dt>{{ copy.offers.productsLabel }}</dt></div>
+  </dl>
+</section>
+
+<section class="container section production" aria-labelledby="production-title">
+  <div class="production-photo" appReveal>
+    <img src="/products/grating/Fiberglass-grating.webp" alt="" width="960" height="1280" loading="lazy" />
+  </div>
+  <div appReveal [revealDelay]="120">
+    <span class="eyebrow">{{ copy.Navbar.products }}</span>
+    <h2 id="production-title">{{ labels().focus }}</h2>
+    <dl class="production-list">
+      <div class="lift"><span class="chip-icon"><app-icon name="beam" /></span><dt>{{ copy.about.pultrusionTitle }}</dt><dd>{{ copy.about.pultrusionText }}</dd></div>
+      <div class="lift"><span class="chip-icon"><app-icon name="grid" /></span><dt>{{ copy.about.gratingTitle }}</dt><dd>{{ copy.about.gratingText }}</dd></div>
+      <div class="lift"><span class="chip-icon"><app-icon name="box" /></span><dt>{{ copy.about.bmcTitle }}</dt><dd>{{ copy.about.bmcText }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="services-panel night section" aria-labelledby="about-services-title">
+  <div class="container">
+    <div class="section-head center" appReveal>
+      <span class="eyebrow">{{ ui().stepsTitle }}</span>
+      <h2 id="about-services-title">{{ copy.features.sectionTitle }}</h2>
+      <p class="lead">{{ copy.features.sectionDesc }}</p>
+    </div>
+    <div class="service-grid">
+      <article class="glass-night lift" appReveal [revealDelay]="0"><span class="chip-icon lg"><app-icon name="factory" /></span><span class="step-no" dir="ltr">01</span><h3>{{ copy.features.manufacturingTitle }}</h3><p>{{ copy.features.manufacturingText }}</p></article>
+      <article class="glass-night lift" appReveal [revealDelay]="120"><span class="chip-icon lg"><app-icon name="wrench" /></span><span class="step-no" dir="ltr">02</span><h3>{{ copy.features.installationTitle }}</h3><p>{{ copy.features.installationText }}</p></article>
+      <article class="glass-night lift" appReveal [revealDelay]="240"><span class="chip-icon lg"><app-icon name="truck" /></span><span class="step-no" dir="ltr">03</span><h3>{{ copy.features.supplyTitle }}</h3><p>{{ copy.features.supplyText }}</p></article>
+    </div>
+  </div>
+</section>
+
+<app-partners-strip />
+
+<div class="container">
+  <section class="cta-band night" appReveal>
+    <div>
+      <h2>{{ ui().project }}</h2>
+      <p>{{ copy.Contact.subtitle }}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" routerLink="/" fragment="contact">{{ copy.Navbar.contact }}<span class="btn-icon"><app-icon name="arrow-up-right" /></span></a>
+    </div>
+  </section>
+</div>

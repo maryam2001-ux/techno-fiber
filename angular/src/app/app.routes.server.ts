@@ -4,6 +4,7 @@ import { catalog } from './features/products/data/products.data';
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
   { path: 'products', renderMode: RenderMode.Prerender },
+  { path: 'about', renderMode: RenderMode.Prerender },
   {
     path: 'products/:category/:item',
     renderMode: RenderMode.Prerender,

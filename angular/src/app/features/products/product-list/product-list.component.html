@@ -1,35 +1,75 @@
 @let copy = locale.copy();
+@let lang = locale.locale();
 @let categoryKey = category();
 @if (!categoryKey || items()) {
-  <section class="section page-heading">
+  <section class="page-hero night">
+    <app-hero-deco />
     <div class="container">
+      <nav class="crumbs" [attr.aria-label]="copy.Navbar.products">
+        <a routerLink="/">{{ ui().home }}</a>
+        <app-icon name="chevron" />
+        @if (categoryKey) {
+          <a routerLink="/products">{{ copy.Navbar.products }}</a>
+          <app-icon name="chevron" />
+          <span aria-current="page">{{ categoryCopy()[categoryKey].title }}</span>
+        } @else {
+          <span aria-current="page">{{ copy.Navbar.products }}</span>
+        }
+      </nav>
       @if (categoryKey) {
-        <a routerLink="/products">{{ copy.Navbar.products }}</a>
         <h1>{{ categoryCopy()[categoryKey].title }}</h1>
-        <p>{{ categoryCopy()[categoryKey].items?.desc }}</p>
+        <p class="lead">{{ categoryCopy()[categoryKey].items?.desc }}</p>
       } @else {
         <h1>{{ copy.ProductsPreview.title }}</h1>
-        <p>{{ copy.ProductsPreview.subtitle }}</p>
+        <p class="lead">{{ copy.ProductsPreview.subtitle }}</p>
       }
     </div>
   </section>
-  <section class="container section grid">
-    @if (categoryKey) {
-      @for (item of items(); track item.slug) {
-        <a class="product-card" [routerLink]="['/products', categoryKey, item.slug]">
-          <img [src]="item.img[0]" alt="" loading="lazy" />
-          <div class="panel"><h2>{{ item.title[locale.locale()] }}</h2><p>{{ item.description[locale.locale()] }}</p></div>
-        </a>
-      }
-    } @else {
+
+  <section class="container section catalog" [attr.aria-label]="copy.Navbar.products">
+    <nav class="chip-row" [attr.aria-label]="copy.Navbar.products">
+      <a class="filter-chip" routerLink="/products" [class.is-active]="!categoryKey" [attr.aria-current]="!categoryKey ? 'page' : null">
+        <span class="chip-icon"><app-icon name="layers" /></span>{{ ui().allProducts }}
+      </a>
       @for (entry of categories; track entry[0]) {
-        @let label = categoryCopy()[entry[0]];
-        <a class="product-card" [routerLink]="['/products', entry[0]]">
-          <img [src]="entry[1][0].img[0]" alt="" loading="lazy" />
-          <div class="panel"><h2>{{ label.title }}</h2><p>{{ label.items?.desc }}</p></div>
+        <a class="filter-chip" [routerLink]="['/products', entry[0]]" [class.is-active]="categoryKey === entry[0]" [attr.aria-current]="categoryKey === entry[0] ? 'page' : null">
+          <span class="chip-icon"><app-icon [name]="icon(entry[0])" /></span>{{ categoryCopy()[entry[0]]?.title ?? entry[0] }}
         </a>
       }
-    }
+    </nav>
+
+    <div class="catalog-grid">
+      @if (categoryKey) {
+        @for (item of items(); track item.slug; let i = $index) {
+          <a class="product-card" [routerLink]="['/products', categoryKey, item.slug]" appReveal [revealDelay]="(i % 3) * 90">
+            <div class="card-photo">
+              <img [src]="item.img[0]" alt="" loading="lazy" />
+              <span class="card-tag glass-night">{{ item.img.length }} {{ ui().photos }}</span>
+            </div>
+            <div class="card-body">
+              <h2>{{ item.title[lang] }}</h2>
+              <p>{{ item.description[lang] }}</p>
+              <div class="card-foot"><span>{{ ui().viewDetails }}</span><span class="card-arrow"><app-icon name="arrow-up-right" /></span></div>
+            </div>
+          </a>
+        }
+      } @else {
+        @for (entry of categories; track entry[0]; let i = $index) {
+          @let label = categoryCopy()[entry[0]];
+          <a class="product-card" [routerLink]="['/products', entry[0]]" appReveal [revealDelay]="(i % 3) * 90">
+            <div class="card-photo">
+              <img [src]="entry[1][0].img[0]" alt="" loading="lazy" />
+              <span class="card-tag glass-night">{{ entry[1].length }} {{ ui().products }}</span>
+            </div>
+            <div class="card-body">
+              <h2>{{ label?.title ?? entry[0] }}</h2>
+              <p>{{ label?.items?.desc }}</p>
+              <div class="card-foot"><span>{{ ui().viewDetails }}</span><span class="card-arrow"><app-icon name="arrow-up-right" /></span></div>
+            </div>
+          </a>
+        }
+      }
+    </div>
   </section>
 } @else {
   <app-not-found />
